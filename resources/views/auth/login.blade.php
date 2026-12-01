@@ -10,11 +10,11 @@
     <div class="card shadow-sm p-4" style="width: 100%; max-width: 400px;">
         <h3 class="text-center mb-3">Login System</h3>
         
-        <div class="alert alert-info py-2 small">
+        <!-- <div class="alert alert-info py-2 small">
             <b>Info Akun Demo:</b><br>
             • Admin: <code>rayhan</code> / <code>102022500331</code><br>
             • Petugas: <code>petugas</code> / <code>12345</code>
-        </div>
+        </div> -->
 
         @if(session('error'))
             <div class="alert alert-danger py-2">{{ session('error') }}</div>
