@@ -10,12 +10,5 @@ class Pelanggan extends Model
 
     public $timestamps = false;
 
-    protected $fillable = [
-        'nama_lengkap',
-        'nik',
-        'no_hp',
-        'email',
-        'alamat',
-        'no_sim',
-    ];
+    protected $guarded = [];
 }
