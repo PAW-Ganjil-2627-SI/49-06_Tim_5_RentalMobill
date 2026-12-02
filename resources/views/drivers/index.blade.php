@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Driver</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light p-4">
+    <div class="container bg-white p-4 rounded shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2>Daftar Driver</h2>
+                <small class="text-muted">
+                    Login sebagai:
+                    <b>{{ ucfirst(auth()->user()->role) }}</b>
+                    ({{ auth()->user()->username }})
+                </small>
+            </div>
+            <div>
+                <a href="{{ route('drivers.create') }}" class="btn btn-primary me-2">
+                    + Tambah Driver
+                </a>
+
+                <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-danger"
+                        onclick="return confirm('Apakah Anda yakin ingin keluar?')">
+                        Exit / Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        @if(session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>Nomor SIM</th>
+                    <th>Status</th>
+                    <th>No Telepon</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($drivers as $driver)
+                    <tr>
+                        <td>{{ $driver->id }}</td>
+                        <td>{{ $driver->nama }}</td>
+                        <td>{{ $driver->nomor_sim }}</td>
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                {{ $driver->status }}
+                            </span>
+                        </td>
+                        <td>{{ $driver->no_telepon }}</td>
+                        <td>
+                            @if(auth()->user()->role === 'admin')
+                                <form action="{{ route('drivers.destroy', $driver->id) }}"
+                                    method="POST"
+                                    class="d-inline"
+                                    onsubmit="return confirm('Yakin ingin menghapus?')">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        Hapus
+                                    </button>
+                                </form>
+                            @else
+                                <span class="text-muted small">
+                                    Akses terbatas (Tidak bisa hapus)
+                                </span>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            Belum ada data driver.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

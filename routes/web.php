@@ -1,9 +1,14 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RentalController;
+use App\Http\Controllers\DriverController;
+use App\Http\Controllers\LayananMaintenanceController;
+
 
 // Jika mengakses path /, arahkan ke /register
 Route::get('/', function () {
@@ -51,21 +56,22 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Route Admin dan Petugas
+
+    // ==========================================
+    // MODUL PELANGGAN
+    // ==========================================
+
     Route::middleware(['role:admin,petugas'])->group(function () {
 
-        // Melihat data pelanggan
         Route::get('/pelanggan', [PelangganController::class, 'index'])
             ->name('pelanggan.index');
 
-        // Menambah data pelanggan
         Route::get('/pelanggan/create', [PelangganController::class, 'create'])
             ->name('pelanggan.create');
 
         Route::post('/pelanggan', [PelangganController::class, 'store'])
             ->name('pelanggan.store');
 
-        // Mengubah data pelanggan
         Route::get('/pelanggan/{id}/edit', [PelangganController::class, 'edit'])
             ->name('pelanggan.edit');
 
@@ -73,11 +79,90 @@ Route::middleware(['auth'])->group(function () {
             ->name('pelanggan.update');
     });
 
-    // Route khusus Admin
     Route::middleware(['role:admin'])->group(function () {
 
-        // Menghapus data pelanggan
         Route::delete('/pelanggan/{id}', [PelangganController::class, 'destroy'])
             ->name('pelanggan.destroy');
     });
+
+
+    // ==========================================
+    // MODUL PAKET RENTAL
+    // ==========================================
+
+    Route::middleware(['role:admin,petugas'])->group(function () {
+
+        Route::get('/rental', [RentalController::class, 'index'])
+            ->name('rental.index');
+
+        Route::get('/rental/create', [RentalController::class, 'create'])
+            ->name('rental.create');
+
+        Route::post('/rental', [RentalController::class, 'store'])
+            ->name('rental.store');
+
+        Route::get('/rental/{id}/edit', [RentalController::class, 'edit'])
+            ->name('rental.edit');
+
+        Route::put('/rental/{id}', [RentalController::class, 'update'])
+            ->name('rental.update');
+    });
+
+    Route::middleware(['role:admin'])->group(function () {
+
+        Route::delete('/rental/{id}', [RentalController::class, 'destroy'])
+            ->name('rental.destroy');
+    });
+
+
+    // ==========================================
+    // MODUL DRIVER
+    // ==========================================
+
+    Route::middleware(['role:admin,petugas'])->group(function () {
+
+        Route::get('/drivers', [DriverController::class, 'index'])
+            ->name('drivers.index');
+
+        Route::get('/drivers/create', [DriverController::class, 'create'])
+            ->name('drivers.create');
+
+        Route::post('/drivers', [DriverController::class, 'store'])
+            ->name('drivers.store');
+    });
+
+    Route::middleware(['role:admin'])->group(function () {
+
+        Route::delete('/drivers/{id}', [DriverController::class, 'destroy'])
+            ->name('drivers.destroy');
+    });
+
+
+    // ==========================================
+    // MODUL BENGKEL
+    // ==========================================
+
+    // Admin dan Petugas: hanya melihat daftar layanan
+    Route::middleware(['role:admin,petugas'])->group(function () {
+
+        Route::get('/bengkel', [LayananMaintenanceController::class, 'index'])
+            ->name('bengkel.index');
+    });
+
+    // Khusus Admin: tambah, edit, update, hapus
+    Route::middleware(['role:admin'])->group(function () {
+
+        Route::post('/bengkel', [LayananMaintenanceController::class, 'store'])
+            ->name('bengkel.store');
+
+        Route::get('/bengkel/{id}/edit', [LayananMaintenanceController::class, 'edit'])
+            ->name('bengkel.edit');
+
+        Route::put('/bengkel/{id}', [LayananMaintenanceController::class, 'update'])
+            ->name('bengkel.update');
+
+        Route::delete('/bengkel/{id}', [LayananMaintenanceController::class, 'destroy'])
+            ->name('bengkel.destroy');
+    });
+
 });
