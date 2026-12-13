@@ -35,6 +35,29 @@ class DriverController extends Controller
         return redirect()->route('drivers.index')->with('success', 'Data driver berhasil ditambahkan!');
     }
 
+    // Menampilkan form edit driver
+    public function edit($id)
+    {
+        $driver = Driver::findOrFail($id);
+        return view('drivers.edit', compact('driver'));
+    }
+
+    // Memperbarui data driver
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'nama' => 'required',
+            'nomor_sim' => 'required',
+            'status' => 'required',
+            'no_telepon' => 'required',
+        ]);
+
+        $driver = Driver::findOrFail($id);
+        $driver->update($request->all());
+
+        return redirect()->route('drivers.index')->with('success', 'Data driver berhasil diperbarui!');
+    }
+
     // Menghapus data driver
     public function destroy($id)
     {

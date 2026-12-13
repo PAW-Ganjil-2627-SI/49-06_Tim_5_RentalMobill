@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -61,6 +60,11 @@
                         </td>
                         <td>{{ $driver->no_telepon }}</td>
                         <td>
+                            <a href="{{ route('drivers.edit', $driver->id) }}"
+                                class="btn btn-warning btn-sm me-1">
+                                Edit
+                            </a>
+
                             @if(auth()->user()->role === 'admin')
                                 <form action="{{ route('drivers.destroy', $driver->id) }}"
                                     method="POST"

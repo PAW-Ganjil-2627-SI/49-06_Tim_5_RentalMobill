@@ -129,6 +129,12 @@ Route::middleware(['auth'])->group(function () {
 
         Route::post('/drivers', [DriverController::class, 'store'])
             ->name('drivers.store');
+
+        Route::get('/drivers/{id}/edit', [DriverController::class, 'edit'])
+            ->name('drivers.edit');
+
+        Route::put('/drivers/{id}', [DriverController::class, 'update'])
+            ->name('drivers.update');
     });
 
     Route::middleware(['role:admin'])->group(function () {
@@ -165,4 +171,9 @@ Route::middleware(['auth'])->group(function () {
             ->name('bengkel.destroy');
     });
 
+});
+
+// Endpoint API untuk praktikum deployment (di luar auth agar bisa diakses tanpa login)
+Route::get('/api/drivers', function () {
+    return \App\Models\Driver::all();
 });
