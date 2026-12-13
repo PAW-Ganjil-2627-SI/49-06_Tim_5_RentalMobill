@@ -166,3 +166,7 @@ Route::middleware(['auth'])->group(function () {
     });
 
 });
+// Endpoint API tanpa login untuk cek data JSON (TP Modul 5)
+Route::get('/api/drivers', function () {
+    return \App\Models\Driver::all();
+});
