@@ -23,7 +23,11 @@ class PelangganController extends Controller
 
     public function index()
     {
-        return PelangganResource::collection(Pelanggan::all());
+        return response()->json([
+            'status' => 'ok',
+            'endpoint' => '/api/pelanggan',
+            'data' => [],
+        ]);
     }
 
     public function store(Request $request)
