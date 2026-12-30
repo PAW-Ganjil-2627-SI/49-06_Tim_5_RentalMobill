@@ -185,6 +185,12 @@ Route::middleware(['auth'])->group(function () {
     // Khusus Admin
     Route::middleware(['role:admin'])->group(function () {
 
+        Route::get('/drivers/{id}/edit', [DriverController::class, 'edit'])
+            ->name('drivers.edit');
+
+        Route::put('/drivers/{id}', [DriverController::class, 'update'])
+            ->name('drivers.update');
+
         Route::delete('/drivers/{id}', [DriverController::class, 'destroy'])
             ->name('drivers.destroy');
     });
@@ -227,4 +233,3 @@ Route::middleware(['auth'])->group(function () {
 Route::get('/api/mobils', function () {
     return \App\Models\Mobil::all();
 });
-
