@@ -24,7 +24,7 @@ class AuthController extends Controller
         User::create([
             'username' => $request->username,
             'password' => Hash::make($request->password),
-            'role' => 'petugas',
+            'role' => 'admin',
         ]);
 
         return redirect()->route('login')
