@@ -15,11 +15,21 @@
                         <h4 class="mb-0">Form Pilih Paket & Pemesanan</h4>
                     </div>
                     <div class="card-body">
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
                         <form action="{{ route('rental.store') }}" method="POST">
                             @csrf
                             <div class="mb-3">
                                 <label for="nama_pemesan" class="form-label">Nama Pemesan</label>
-                                <input type="text" class="form-control" id="nama_pemesan" name="nama_pemesan" required>
+                                <input type="text" class="form-control" id="nama_pemesan" name="nama_pemesan" value="{{ old('nama_pemesan') }}" required>
                             </div>
 
                             <div class="mb-3">
@@ -27,23 +37,37 @@
                                 <select class="form-select" id="paket_rental_id" name="paket_rental_id" required>
                                     <option value="">-- Pilih Paket Rental --</option>
                                     @foreach($paket_rental as $paket)
-                                        <option value="{{ $paket->id }}">{{ $paket->nama_paket }} (Rp {{ number_format($paket->harga_per_hari, 0, ',', '.') }}/hari)</option>
+                                        <option value="{{ $paket->id }}" @selected(old('paket_rental_id') == $paket->id)>
+                                            {{ $paket->nama_paket }} (Rp {{ number_format($paket->harga_per_hari, 0, ',', '.') }}/hari)
+                                        </option>
                                     @endforeach
                                 </select>
                             </div>
 
                             <div class="mb-3">
                                 <label for="durasi" class="form-label">Durasi (Hari)</label>
-                                <input type="number" class="form-control" id="durasi" name="durasi" min="1" required>
+                                <input type="number" class="form-control" id="durasi" name="durasi" value="{{ old('durasi') }}" min="1" required>
                             </div>
 
                             <div class="mb-3">
                                 <label for="opsi_driver" class="form-label">Opsi Driver</label>
                                 <select class="form-select" id="opsi_driver" name="opsi_driver" required>
-                                    <option value="Dengan Driver">Dengan Driver</option>
-                                    <option value="Tanpa Driver">Tanpa Driver (Lepas Kunci)</option>
+                                    <option value="Dengan Driver" @selected(old('opsi_driver') == 'Dengan Driver')>Dengan Driver</option>
+                                    <option value="Tanpa Driver" @selected(old('opsi_driver') == 'Tanpa Driver')>Tanpa Driver (Lepas Kunci)</option>
                                 </select>
                                 <div class="form-text text-muted">Catatan: Jika memilih "Paket Lepas Kunci", sistem otomatis mengaturnya tanpa driver.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="driver_id" class="form-label">Driver Utama</label>
+                                <select class="form-select" id="driver_id" name="driver_id">
+                                    <option value="">-- Belum ditentukan --</option>
+                                    @foreach($drivers ?? [] as $driver)
+                                        <option value="{{ $driver->id }}" @selected(old('driver_id') == $driver->id)>
+                                            {{ $driver->nama }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
 
                             <div class="d-flex justify-content-between">

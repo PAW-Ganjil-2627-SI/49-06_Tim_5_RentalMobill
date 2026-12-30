@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -209,9 +208,14 @@
                                 Rp {{ number_format($paket->biaya_driver, 0, ',', '.') }} /hari
                             </p>
 
-                            <p class="mb-0">
+                            <p>
                                 <strong>Ketentuan:</strong>
                                 {{ $paket->ketentuan }}
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Driver Utama:</strong>
+                                {{ $paket->driver?->nama ?? 'Belum ditentukan' }}
                             </p>
 
                         </div>
@@ -225,6 +229,26 @@
                 </div>
             @endforelse
 
+        </div>
+
+        <!-- Rekap Tantangan C: Hitung -->
+        <div class="card border-0 shadow-sm mb-5">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Rekap Driver Utama per Paket</h5>
+                <ul class="mb-0">
+                    @forelse ($drivers ?? [] as $driver)
+                        <li>
+                            <strong>{{ $driver->nama }}</strong>:
+                            {{ $driver->paket_rentals_count ?? 0 }} paket
+                            @if (($driver->paket_rentals_count ?? 0) === 0)
+                                <span class="text-muted">(belum menjadi driver utama)</span>
+                            @endif
+                        </li>
+                    @empty
+                        <li class="text-muted">Belum ada data driver.</li>
+                    @endforelse
+                </ul>
+            </div>
         </div>
 
         <hr class="my-5">
