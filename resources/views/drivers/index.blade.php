@@ -62,6 +62,11 @@
                         <td>{{ $driver->no_telepon }}</td>
                         <td>
                             @if(auth()->user()->role === 'admin')
+                                <a href="{{ route('drivers.edit', $driver->id) }}"
+                                    class="btn btn-warning btn-sm me-1">
+                                    Edit
+                                </a>
+
                                 <form action="{{ route('drivers.destroy', $driver->id) }}"
                                     method="POST"
                                     class="d-inline"
@@ -75,7 +80,7 @@
                                 </form>
                             @else
                                 <span class="text-muted small">
-                                    Akses terbatas (Tidak bisa hapus)
+                                    Akses terbatas (Tidak bisa edit/hapus)
                                 </span>
                             @endif
                         </td>
