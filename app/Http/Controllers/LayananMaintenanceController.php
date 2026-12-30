@@ -4,15 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Models\LayananMaintenance;
 use Illuminate\Http\Request;
+use App\Models\Driver;
 
 class LayananMaintenanceController extends Controller
 {
     // Menampilkan halaman utama (Read)
-    public function index()
-    {
-        $layanan = LayananMaintenance::orderBy('created_at', 'DESC')->get();
-        return view('bengkel.index', compact('layanan'));
-    }
+   public function index(Request $request)
+{
+    $drivers = Driver::orderBy('nama')->get();
+    $layanan = LayananMaintenance::with('driver')
+        ->when($request->driver_id, fn ($query, $id) => $query->where('driver_id', $id))
+        ->orderBy('created_at', 'DESC')
+        ->get();
+
+    return view('bengkel.index', compact('layanan', 'drivers'));
+}
 
     // Menyimpan data baru (Create)
     public function store(Request $request)

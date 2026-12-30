@@ -38,6 +38,19 @@
         @if(auth()->user()->role == 'admin')
             <h2>{{ isset($item) ? 'Form Edit Layanan Maintenance' : 'Form Input Layanan Maintenance' }}</h2>
 
+            <form action="{{ route('bengkel.index') }}" method="GET" style="margin-bottom: 15px;">
+    <select name="driver_id">
+        <option value="">Semua Driver</option>
+        @foreach($drivers as $driver)
+            <option value="{{ $driver->id }}" @selected(request('driver_id') == $driver->id)>
+                {{ $driver->nama }}
+            </option>
+        @endforeach
+    </select>
+    <button type="submit" class="btn btn-primary">Tampilkan</button>
+    <a href="{{ route('bengkel.index') }}" class="btn btn-back">Lihat Semua</a>
+</form>
+
             <form action="{{ isset($item) ? route('bengkel.update', $item->id) : route('bengkel.store') }}"
                   method="POST" style="margin-bottom: 30px;">
                 @csrf
@@ -45,6 +58,19 @@
                 @if(isset($item))
                     @method('PUT')
                 @endif
+
+<div class="form-group">
+    <label for="driver_id">Driver Penghubung</label>
+    <select id="driver_id" name="driver_id" required>
+        <option value="">-- Pilih Driver --</option>
+        @foreach($drivers as $driver)
+            <option value="{{ $driver->id }}"
+                @selected(old('driver_id', $item->driver_id ?? '') == $driver->id)>
+                {{ $driver->nama }}
+            </option>
+        @endforeach
+    </select>
+</div>
 
                 <div class="form-group">
                     <label for="nama_bengkel">Nama Bengkel</label>
@@ -129,7 +155,9 @@
                         <td>{{ $row->nama_bengkel }}</td>
                         <td>{{ $row->jenis_layanan }}</td>
                         <td>{{ $row->catatan }}</td>
+                        <th>Driver</th>
                         <td>{{ $row->created_at }}</td>
+                        <td>{{ $row->driver->nama ?? '-' }}</td>
 
                         @if(auth()->user()->role == 'admin')
                             <td>

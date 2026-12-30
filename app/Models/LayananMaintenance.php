@@ -10,5 +10,11 @@ class LayananMaintenance extends Model
     use HasFactory;
 
     protected $table = 'layanan_maintenances';
-    protected $fillable = ['nama_bengkel', 'jenis_layanan', 'catatan'];
+
+    protected $fillable = ['nama_bengkel', 'jenis_layanan', 'catatan', 'driver_id'];
+
+public function driver()
+{
+    return $this->belongsTo(Driver::class);
+}
 }
