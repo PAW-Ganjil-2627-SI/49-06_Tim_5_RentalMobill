@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -110,6 +109,21 @@
                         <select name="status" required>
                             <option value="Tersedia" {{ old('status', 'Tersedia') == 'Tersedia' ? 'selected' : '' }}>Tersedia</option>
                             <option value="Disewa" {{ old('status') == 'Disewa' ? 'selected' : '' }}>Disewa</option>
+                        </select>
+                    </div>
+
+                    {{-- BENGKEL LANGGANAN --}}
+                    <div class="form-group">
+                        <label>Bengkel Langganan</label>
+                        <select name="bengkel_id">
+                            <option value="">Belum ditentukan</option>
+
+                            @foreach ($bengkels as $bengkel)
+                                <option value="{{ $bengkel->id }}"
+                                    {{ old('bengkel_id') == $bengkel->id ? 'selected' : '' }}>
+                                    {{ $bengkel->nama_bengkel }}
+                                </option>
+                            @endforeach
                         </select>
                     </div>
                 </div>

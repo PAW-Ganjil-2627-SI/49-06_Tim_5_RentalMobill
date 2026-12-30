@@ -3,17 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Models\Mobil;
+use App\Models\LayananMaintenance;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class MobilController extends Controller
 {
-    // Menampilkan semua mobil, pencarian, dan filter status
     public function index(Request $request)
     {
-        $query = Mobil::query();
+        $query = Mobil::with('bengkel');
 
-        // Pencarian berdasarkan nama, merek, atau nomor polisi
         if ($request->filled('search')) {
             $search = $request->search;
 
@@ -24,23 +23,25 @@ class MobilController extends Controller
             });
         }
 
-        // Filter berdasarkan status mobil
         if ($request->filled('status')) {
             $query->where('status', $request->status);
         }
 
-        $mobils = $query->latest()->get();
+        $mobils = $query
+            ->orderByRaw('bengkel_id IS NOT NULL')
+            ->latest()
+            ->get();
 
         return view('armada.index', compact('mobils'));
     }
 
-    // Menampilkan form tambah mobil
     public function create()
     {
-        return view('armada.create');
+        $bengkels = LayananMaintenance::orderBy('nama_bengkel')->get();
+
+        return view('armada.create', compact('bengkels'));
     }
 
-    // Menyimpan mobil baru
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -54,6 +55,7 @@ class MobilController extends Controller
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required|in:Tersedia,Disewa',
+            'bengkel_id' => 'nullable|exists:layanan_maintenances,id',
         ]);
 
         if ($request->hasFile('foto')) {
@@ -67,19 +69,18 @@ class MobilController extends Controller
             ->with('success', 'Mobil berhasil ditambahkan!');
     }
 
-    // Menampilkan detail mobil
     public function show(Mobil $mobil)
     {
         return view('armada.show', compact('mobil'));
     }
 
-    // Menampilkan form edit
     public function edit(Mobil $mobil)
     {
-        return view('armada.edit', compact('mobil'));
+        $bengkels = LayananMaintenance::orderBy('nama_bengkel')->get();
+
+        return view('armada.edit', compact('mobil', 'bengkels'));
     }
 
-    // Memperbarui data mobil
     public function update(Request $request, Mobil $mobil)
     {
         $validated = $request->validate([
@@ -93,6 +94,7 @@ class MobilController extends Controller
             'deskripsi' => 'nullable|string',
             'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required|in:Tersedia,Disewa',
+            'bengkel_id' => 'nullable|exists:layanan_maintenances,id',
         ]);
 
         if ($request->hasFile('foto')) {
@@ -110,7 +112,6 @@ class MobilController extends Controller
             ->with('success', 'Data mobil berhasil diperbarui!');
     }
 
-    // Menghapus mobil
     public function destroy(Mobil $mobil)
     {
         if ($mobil->foto) {

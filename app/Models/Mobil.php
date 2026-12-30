@@ -19,5 +19,14 @@ class Mobil extends Model
         'deskripsi',
         'foto',
         'status',
+        'bengkel_id',
     ];
+
+    public function bengkel()
+    {
+        return $this->belongsTo(
+            LayananMaintenance::class,
+            'bengkel_id'
+        );
+    }
 }

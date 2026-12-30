@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Armada Mobil - Rental Mobil</title>
     <link rel="stylesheet" href="{{ asset('css/armada.css') }}">
 
@@ -98,6 +97,19 @@
                             <span>♙ {{ $mobil->kapasitas }} Penumpang</span>
                         </div>
 
+                        {{-- BENGKEL LANGGANAN --}}
+                        <p style="margin: 12px 0;">
+                            <strong>Bengkel Langganan:</strong>
+
+                            @if ($mobil->bengkel)
+                                {{ $mobil->bengkel->nama_bengkel }}
+                            @else
+                                <span style="color: #f59e0b;">
+                                    Belum ditentukan
+                                </span>
+                            @endif
+                        </p>
+
                         <p class="car-price">
                             Rp{{ number_format($mobil->harga_per_hari, 0, ',', '.') }}
                             <small>/ hari</small>
@@ -118,7 +130,7 @@
 
                                 <form action="{{ route('armada.destroy', $mobil->id) }}"
                                     method="POST"
-                                    onsubmit="return confirm('Apakah kamu yakin ingin menghapus {{ $mobil->nama_mobil }} dengan nomor polisi {{ $mobil->nomor_polisi }}? Data mobil dan foto yang tersimpan akan dihapus secara permanen.')">
+                                    onsubmit="return confirm('Apakah kamu yakin ingin menghapus mobil ini? Data mobil dan foto akan dihapus secara permanen.')">
                                     @csrf
                                     @method('DELETE')
 

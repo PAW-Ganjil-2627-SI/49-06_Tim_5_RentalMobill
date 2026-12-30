@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -112,6 +111,21 @@
                         </select>
                     </div>
 
+                    {{-- BENGKEL LANGGANAN --}}
+                    <div class="form-group">
+                        <label>Bengkel Langganan</label>
+                        <select name="bengkel_id">
+                            <option value="">Belum ditentukan</option>
+
+                            @foreach ($bengkels as $bengkel)
+                                <option value="{{ $bengkel->id }}"
+                                    {{ old('bengkel_id', $mobil->bengkel_id) == $bengkel->id ? 'selected' : '' }}>
+                                    {{ $bengkel->nama_bengkel }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
                 </div>
 
                 <div class="form-group full-width">
@@ -183,13 +197,11 @@
                 previewImage.src = previewUrl;
                 previewContainer.style.display = 'block';
 
-                // Sembunyikan foto lama saat foto baru dipilih
                 currentPhoto.style.display = 'none';
             } else {
                 previewImage.src = '';
                 previewContainer.style.display = 'none';
 
-                // Tampilkan kembali foto lama
                 currentPhoto.style.display =
                     currentPhoto.querySelector('img').getAttribute('src') ? 'block' : 'none';
             }
