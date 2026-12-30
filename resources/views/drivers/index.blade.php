@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -37,7 +36,22 @@
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
 
-        <table class="table table-bordered table-striped">
+        <div class="card mb-4">
+            <div class="card-body py-3">
+                <div class="fw-semibold mb-2">Rekap Paket Rental (Jumlah Driver Terhubung)</div>
+                <div class="d-flex flex-wrap gap-2">
+                    @forelse($paketCounts as $paket)
+                        <span class="badge {{ $paket->drivers_count === 0 ? 'bg-danger' : 'bg-secondary' }} fs-6 fw-normal">
+                            {{ $paket->nama_paket }}: <b>{{ $paket->drivers_count }}</b>
+                        </span>
+                    @empty
+                        <span class="text-muted small">Belum ada data paket rental.</span>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+
+        <table class="table table-bordered table-striped align-middle">
             <thead class="table-dark">
                 <tr>
                     <th>ID</th>
@@ -45,6 +59,7 @@
                     <th>Nomor SIM</th>
                     <th>Status</th>
                     <th>No Telepon</th>
+                    <th>Paket Dilayani</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -60,6 +75,13 @@
                             </span>
                         </td>
                         <td>{{ $driver->no_telepon }}</td>
+                        <td>
+                            @forelse($driver->paketRentals as $paket)
+                                <span class="badge bg-primary me-1 mb-1">{{ $paket->nama_paket }}</span>
+                            @empty
+                                <span class="text-muted small">Belum ada paket</span>
+                            @endforelse
+                        </td>
                         <td>
                             @if(auth()->user()->role === 'admin')
                                 <a href="{{ route('drivers.edit', $driver->id) }}"
@@ -87,7 +109,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="text-center">
+                        <td colspan="7" class="text-center">
                             Belum ada data driver.
                         </td>
                     </tr>
